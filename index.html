@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BASIRA بصيرة</title>
+  <meta name="description" content="BASIRA (بصيرة) — voice-first assistant for blind and low-vision people: read text, describe surroundings, identify items and money, walking guidance. Six big options per screen, spoken.">
+  <meta name="theme-color" content="#0A1F33">
+  <link rel="icon" type="image/png" href="assets/logo/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/logo/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="frame">
+  <div class="stage">
+    <div class="phone" id="phone">
+      <main id="main" tabindex="-1" aria-label="BASIRA"></main>
+      <div class="camover" id="camBox" hidden><video id="camVideo" playsinline muted autoplay></video></div>
+      <div id="caption" class="caption" role="status" aria-live="polite" aria-atomic="true"></div>
+      <button type="button" id="camCancel" class="camcancel" hidden aria-label="Cancel camera · إلغاء الكاميرا · Annuler la caméra">✕</button>
+      <div id="askBox" class="askbox" hidden role="dialog" aria-modal="true" aria-labelledby="askLbl">
+        <label id="askLbl" for="askIn"></label><input id="askIn" type="text" autocomplete="off" enterkeyhint="go">
+        <div class="askrow"><button type="button" id="askOk"></button><button type="button" id="askNo"></button></div>
+      </div>
+      <button type="button" id="startBtn" class="startbtn" hidden lang="ar" aria-label="BASIRA بصيرة. المس هنا للبدء. Touch here to start. Touchez ici pour commencer.">
+        <span class="sb-logo">بصيرة · BASIRA</span><span lang="ar" dir="rtl">المس الشاشة للبدء</span><span lang="en">Touch the screen to start</span><span lang="fr">Touchez l’écran pour commencer</span>
+      </button>
+    </div>
+  </div>
+  <div id="alert" class="sr-only" role="alert" aria-live="assertive" aria-atomic="true"></div>
+  <noscript><p style="padding:1rem;color:#fff;background:#0A1F33" role="alert">BASIRA needs JavaScript, which is turned off or blocked in this browser. Open BASIRA in Chrome, Firefox or Samsung Internet from its web address (https), not from a file or an in-app preview. / بصيرة تحتاج إلى جافاسكربت وهي معطّلة أو محظورة. افتح بصيرة في كروم أو فايرفوكس من عنوانها على الإنترنت، وليس من ملف أو معاينة داخل تطبيق. / BASIRA a besoin de JavaScript : ouvrez-la depuis son adresse web (https) dans Chrome ou Firefox.</p></noscript>
+  <div id="bootfail" hidden role="alert" style="padding:1rem;color:#fff;background:#7a1020;position:fixed;inset:0;z-index:99;font-size:1.2rem">BASIRA could not start in this browser or preview (a script did not load or your browser is too old). Open it from its https address in a recent Chrome, Firefox or Samsung Internet. · تعذّر تشغيل بصيرة. افتحها من عنوانها (https) في متصفح حديث. · BASIRA n’a pas pu démarrer : ouvrez-la depuis son adresse https dans un navigateur récent.</div>
+  <script>window.__bootT = setTimeout(function () { var b = document.getElementById('bootfail'); if (b) b.hidden = false; }, 6000);</script>
+
+  <script src="js/config.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/perm.js"></script>
+  <script src="js/ownvoice.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/vision.js"></script>
+<script src="js/api.js"></script>
+  <script src="js/geo.js"></script>
+  <script src="js/info.js"></script>
+  <script src="js/modules.js"></script>
+  <script src="js/screens.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
